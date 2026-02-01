@@ -49,7 +49,20 @@ const App = () => {
   const [ counter, setCounter ] = useState(0)
   const sumauno =() => setCounter(counter + 1)
   const sumatres =() => setCounter(counter + 3)
+  const restauno =() => setCounter(counter -1)
   const rebobinarcero =() => setCounter(0)
+  const Display = (props) => {
+  return (
+    <div>{props.counter}</div>
+  )
+}
+const Button = (props) => {
+  return (
+    <button onClick={props.onClick}>
+      {props.text}
+    </button>
+  )
+}
   // const handleClick = () => {
   //   console.log('clicked')
   // }
@@ -61,19 +74,15 @@ const App = () => {
   // console.log('rendering...', counter)
   return (
      <div>
-      <div>{counter}</div>
+      <Display counter={counter}/>
       {/* <button onClick={() => console.log('para que')}>
         plus
       </button> */}
-      <button onClick={sumauno}>
-        plus 1
-      </button>
-      <button onClick={sumatres}>
-        plus 3
-      </button>
-      <button onClick={rebobinarcero}>
-        zero
-      </button>
+      <Button onClick={sumauno} text= 'mas uno' />
+      <Button onClick={sumatres} text= 'mas tres' />
+      <Button onClick={restauno} text= 'menos uno' />
+      <Button onClick={rebobinarcero} text= 'cero' />
+      
     </div>
   )
 }
