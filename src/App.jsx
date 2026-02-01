@@ -1,78 +1,81 @@
-const Header=props =>{
-  return(
-  <h1>{props.course.name}</h1>
+// const Hello=props =>{
+//   // const bornYear = () => {
+//   //   const yearNow = new Date().getFullYear()
+//   //   return yearNow - props.age
+//   // }
+//   const name = props.name
+//   const age = props.age
+
+//   const bornYear = () => new Date().getFullYear() - age
+
+//   return(
+//   <div>
+//   <p>
+//     Hello {props.name}, you are {props.age} years old
+//   </p>
+//   <p>So you were probably born in {bornYear()}</p>
+//   </div>
+//   )
+// }
+
+
+
+// const App = () => {
+//   const name = 'Peter'
+//   const age = 10
+
+//   return (
+//     <div>
+//       <h1>Greetings</h1>
+//       <Hello name="Maya" age={103} />
+//       <Hello name={name} age={age} />
+//     </div>
+//   )
+// }
+// export default App
+/* const App = (props) => {
+  const {counter} = props
+  return (
+    <div>{counter}</div>
   )
-}
-const Part = props=>{
-  return(
-    <>
-    <p>
-        {props.name} {props.exercises}
-      </p>
-    </>
-  )
-}
-const Content=props =>{
-  return(
-    <>
-      <Part name={props.parts[0].name} exercises={props.parts[0].exercises}/>
-      <Part name={props.parts[1].name} exercises={props.parts[1].exercises}/>
-      <Part name={props.parts[2].name} exercises={props.parts[2].exercises}/>
-    </>
-  )
-}
-const Total=props =>{
-  return(
-    <>
-      <p>Number of exercises {' '} 
-        {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}</p>
-    </>
-  )
-}
-class Person {
-  constructor(name, age) {
-    this.name = name
-    this.age = age
-  }
-  greet() {
-    console.log('hello, my name is ' + this.name+'su edad'+this.age)
-  }
-  
 }
 
-const adam = new Person('Adam Ondra', 29)
-adam.greet()
-console.log('hola' + adam.name + adam.age)
+export default App */
 
-const janja = new Person('Janja Garnbret', 23)
-janja.greet()
-
+import { useState } from 'react'
 
 const App = () => {
-  const course = {
-    name: 'Half Stack application development',
-    parts: [
-      {
-        name: 'Fundamentals of React',
-        exercises: 10
-      },
-      {
-        name: 'Using props to pass data',
-        exercises: 7
-      },
-      {
-        name: 'State of a component',
-        exercises: 16
-      }
-    ]
-  }
+
+  const [ counter, setCounter ] = useState(0)
+  const sumauno =() => setCounter(counter + 1)
+  const sumatres =() => setCounter(counter + 3)
+  const rebobinarcero =() => setCounter(0)
+  // const handleClick = () => {
+  //   console.log('clicked')
+  // }
+
+  // setTimeout(
+  //   () => setCounter(counter + 1),
+  //   1000
+  // )
+  // console.log('rendering...', counter)
   return (
-    <div>
-      <Header course={course} />
-      <Content parts={course.parts} />
-      <Total parts={course.parts} />
-      
+     <div>
+      <div>{counter}</div>
+      {/* <button onClick={() => console.log('para que')}>
+        plus
+      </button> */}
+      <button onClick={sumauno}>
+        plus 1
+      </button>
+      <button onClick={sumatres}>
+        plus 3
+      </button>
+      <button onClick={rebobinarcero}>
+        zero
+      </button>
     </div>
   )
 }
-export default App
+
+export default App  
